@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import ScrollReveal from "../ui/ScrollReveal";
 import {
   VictorianCorners,
@@ -25,10 +26,23 @@ export default function WeddingGift({
   const isGiftAddressOpen = activeGift === "physical-gift";
 
   return (
-    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
-      {/* Antique Wax-Sealed Envelope & Keepsake Ledger */}
-      <ScrollReveal direction="up">
-        <div className="relative vintage-cardstock border-2 border-[#9e7840]/80 overflow-hidden shadow-[0_18px_40px_rgba(48,32,18,0.16)]">
+    <section className="px-5 py-20 border-t border-double border-[#bda37c]/70 relative overflow-hidden">
+      {/* Full-Bleed Sunlit Colonial Colonnade Couple Photo Backdrop */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/aset_gambar/gallery-2.webp"
+          alt="Latar Foto Mempelai Tanda Kasih"
+          fill
+          sizes="(max-width: 430px) 100vw, 430px"
+          className="object-cover object-center vintage-photo-tone"
+        />
+        <div className="absolute inset-0 bg-[#241810]/58" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1e130c]/75 via-[#2a1c12]/38 to-[#1e130c]/78" />
+      </div>
+
+      {/* Antique Wax-Sealed Envelope & Keepsake Ledger Floating Over Photo */}
+      <ScrollReveal direction="up" className="relative z-10">
+        <div className="relative vintage-cardstock border-2 border-[#9e7840]/85 overflow-hidden shadow-[0_24px_48px_rgba(15,8,4,0.48)]">
           {/* Decorative Triangular Vintage Envelope Flap */}
           <div className="relative h-24 bg-[#e7dbc5] border-b border-[#bfa57d] flex items-end justify-center">
             <svg
@@ -62,7 +76,6 @@ export default function WeddingGift({
                 strokeDasharray="3 3"
               />
             </svg>
-            {/* Central Embossed Crimson Wax Seal */}
             <div className="relative z-10 translate-y-6">
               <WaxSealEmblem size="md" />
             </div>
@@ -127,7 +140,7 @@ export default function WeddingGift({
               })}
             </div>
 
-            {/* Smooth CSS-Grid Accordion: Vintage Kraft Parcel Tag for Physical Gift */}
+            {/* Smooth CSS-Grid Accordion: Vintage Kraft Parcel Tag */}
             <div className="mt-6 pt-5 border-t border-dashed border-[#bfa57d]">
               <button
                 type="button"

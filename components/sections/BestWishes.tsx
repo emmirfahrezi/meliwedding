@@ -217,34 +217,50 @@ export default function BestWishes({
         )}
       </section>
 
-      {/* HEIRLOOM CLOSING FINALE & ANTIQUE GARDEN FOUNTAIN */}
-      <section className="pt-14 pb-0 text-center bg-[#f4ece0] border-t border-double border-[#bda37c]/75 overflow-hidden">
-        <ScrollReveal direction="up" className="px-7 flex flex-col items-center">
+      {/* HEIRLOOM CLOSING FINALE OVER DREAMY COUPLE PHOTO & GARDEN FOUNTAIN */}
+      <section className="relative pt-16 pb-0 text-center border-t border-double border-[#bda37c]/75 overflow-hidden bg-[#231811]">
+        {/* Romantic Couple Portrait Backdrop Dissolving Into Warm Cream Fountain */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/aset_gambar/story-3.webp"
+            alt={`Potret Penutup ${WEDDING_DATA.coupleShort}`}
+            fill
+            sizes="(max-width: 430px) 100vw, 430px"
+            className="object-cover object-top vintage-photo-tone"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1f140d]/72 via-[#24170f]/68 to-[#24170f]/82" />
+          <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#f4ece0] via-[#f4ece0]/95 to-transparent" />
+        </div>
+
+        <ScrollReveal
+          direction="up"
+          className="relative z-10 px-7 flex flex-col items-center text-[#fbf4e6]"
+        >
           <WaxSealEmblem size="lg" className="mb-5" />
 
-          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.28em] text-[#7b312b] mb-3">
+          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#ecd5aa] mb-3">
             Terima Kasih
           </p>
 
-          <p className="font-cormorant italic text-[16.5px] leading-[1.72] text-[#3a281a] max-w-[315px]">
+          <p className="font-cormorant italic text-[17px] leading-[1.72] text-[#fff8ec] drop-shadow-[0_2px_8px_rgba(24,14,7,0.6)] max-w-[315px]">
             {WEDDING_DATA.closing.message}
           </p>
 
           <VintageFleuronDivider className="my-5 w-full" />
 
-          <p className="font-cinzel text-[9.5px] tracking-[0.26em] uppercase text-[#7c5d33]">
+          <p className="font-cinzel text-[9.5px] tracking-[0.26em] uppercase text-[#edd7ae]">
             Kami Yang Berbahagia
           </p>
-          <h3 className="font-alex-brush text-[48px] leading-[1.1] text-[#3a281a] mt-1">
+          <h3 className="font-alex-brush text-[52px] leading-[1.1] text-[#fff8ec] drop-shadow-[0_4px_14px_rgba(24,14,7,0.7)] mt-1">
             {WEDDING_DATA.coupleShort}
           </h3>
-          <p className="font-cinzel text-[10px] tracking-[0.28em] text-[#7b312b] mt-1">
+          <p className="font-cinzel text-[10px] tracking-[0.3em] text-[#f0dab1] mt-1">
             {WEDDING_DATA.romanDate}
           </p>
         </ScrollReveal>
 
         {/* Seamless Vintage Watercolor Classical Garden Fountain */}
-        <div className="relative w-full aspect-[16/9] mt-5">
+        <div className="relative z-10 w-full aspect-[16/9] mt-8">
           <Image
             src="/aset_gambar/ornament-fountain.webp"
             alt="Ilustrasi Air Mancur Taman Klasik"

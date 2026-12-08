@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import ScrollReveal from "../ui/ScrollReveal";
 import { VintageFleuronDivider } from "../ui/VintageOrnaments";
 import { WEDDING_DATA } from "../../utils/weddingData";
@@ -55,13 +56,26 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
   ];
 
   return (
-    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
-      {/* 1930s Grand Vintage Almanac Ticket with Scalloped Notched Corners */}
-      <ScrollReveal direction="up">
-        <div className="vintage-ticket p-4 drop-shadow-[0_14px_24px_rgba(48,32,18,0.16)]">
+    <section className="px-5 py-20 border-t border-double border-[#bda37c]/70 relative overflow-hidden">
+      {/* Full-Bleed Romantic Vintage Couple Backdrop */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/aset_gambar/story-4.webp"
+          alt="Latar Foto Mempelai Save The Date"
+          fill
+          sizes="(max-width: 430px) 100vw, 430px"
+          className="object-cover object-center vintage-photo-tone"
+        />
+        <div className="absolute inset-0 bg-[#23170f]/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1e130c]/75 via-[#2a1c12]/35 to-[#1e130c]/80" />
+      </div>
+
+      {/* 1930s Grand Vintage Almanac Ticket Floating Over Couple Backdrop */}
+      <ScrollReveal direction="up" className="relative z-10">
+        <div className="vintage-ticket p-4 drop-shadow-[0_22px_34px_rgba(18,10,5,0.48)]">
           {/* Inner Engraved Double Brass Border */}
-          <div className="border-2 border-[#9e7840]/75 p-1">
-            <div className="border border-dashed border-[#9e7840]/70 px-4 py-8 text-center">
+          <div className="border-2 border-[#9e7840]/80 p-1">
+            <div className="border border-dashed border-[#9e7840]/75 px-4 py-8 text-center">
               {/* Top Ticket Serial Bar */}
               <div className="flex items-center justify-between text-[8.5px] font-cinzel tracking-[0.22em] text-[#7c5d33] border-b border-[#c9b28d] pb-2.5 mb-5">
                 <span>ADMIT ONE</span>
@@ -86,7 +100,6 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
                 {countdownItems.map((item) => (
                   <div key={item.label} className="flex flex-col items-center">
                     <div className="relative w-full py-3 rounded-sm bg-[#2b1e15] text-[#f7ecd7] border border-[#b8955c]/70 shadow-[0_6px_14px_rgba(32,19,10,0.28)] overflow-hidden">
-                      {/* Classic mechanical flip-clock center hinge line */}
                       <div className="absolute inset-x-0 top-1/2 h-[1px] bg-black/55 z-10 pointer-events-none" />
                       <div className="absolute inset-x-0 top-0 h-1/2 bg-white/[0.04] pointer-events-none" />
                       <span className="relative z-20 font-cinzel font-semibold text-[22px] leading-none tracking-wider">

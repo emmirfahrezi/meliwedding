@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense, useRef } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "../utils/supabase";
 import { WEDDING_DATA } from "../utils/weddingData";
@@ -333,14 +334,27 @@ function WeddingContent() {
         <LoveStory />
         <Gallery setSelectedImage={setSelectedImage} />
 
-        {/* RSVP SECTION */}
-        <section className="px-5 py-16 border-t border-double border-[#bda37c]/70">
-          <RsvpForm
-            rsvpForm={rsvpForm}
-            setRsvpForm={setRsvpForm}
-            rsvpSubmitted={rsvpSubmitted}
-            handleRsvpSubmit={handleRsvpSubmit}
-          />
+        {/* RSVP SECTION OVER EDITORIAL COUPLE PHOTO BACKDROP */}
+        <section className="px-5 py-20 border-t border-double border-[#bda37c]/70 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image
+              src="/aset_gambar/gallery-1.webp"
+              alt="Latar Foto Mempelai RSVP"
+              fill
+              sizes="(max-width: 430px) 100vw, 430px"
+              className="object-cover object-top vintage-photo-tone"
+            />
+            <div className="absolute inset-0 bg-[#23170f]/58" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#1e130c]/72 via-[#2a1c12]/38 to-[#1e130c]/75" />
+          </div>
+          <div className="relative z-10">
+            <RsvpForm
+              rsvpForm={rsvpForm}
+              setRsvpForm={setRsvpForm}
+              rsvpSubmitted={rsvpSubmitted}
+              handleRsvpSubmit={handleRsvpSubmit}
+            />
+          </div>
         </section>
 
         <WeddingGift

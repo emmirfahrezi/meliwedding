@@ -28,23 +28,36 @@ interface GalleryProps {
 
 export default function Gallery({ setSelectedImage }: GalleryProps) {
   return (
-    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
+    /* Authentic 1930s Dark-Page Leather Vintage Photo Album Section */
+    <section className="px-5 py-16 border-t border-double border-[#9e7840]/60 relative overflow-hidden bg-[#241912]">
+      {/* Subtle Sepia Couple Photo Ambience Behind Dark Album Page */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/aset_gambar/cover.webp"
+          alt=""
+          fill
+          sizes="(max-width: 430px) 100vw, 430px"
+          className="object-cover object-center opacity-18 vintage-photo-tone"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#20150e]/90 via-[#261a12]/80 to-[#1f140d]/95" />
+      </div>
+
       {/* Vintage Photo Album Masthead */}
-      <ScrollReveal direction="up" className="text-center mb-8">
-        <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#7b312b]">
+      <ScrollReveal direction="up" className="relative z-10 text-center mb-9">
+        <p className="font-cinzel text-[9.5px] uppercase tracking-[0.32em] text-[#d9bc86]">
           Arsip Potret Klasik
         </p>
-        <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#3a281a] mt-1">
+        <h2 className="font-cinzel text-[24px] tracking-[0.18em] text-[#fbf4e6] mt-1">
           ALBUM KENANGAN
         </h2>
-        <div className="mt-2 inline-flex items-center gap-2 px-3 py-0.5 border border-[#b49664] bg-[#f6efe2] font-cinzel text-[9.5px] tracking-[0.2em] uppercase text-[#6d5239]">
+        <div className="mt-2.5 inline-flex items-center gap-2 px-3.5 py-0.5 border border-[#c9a76a]/50 bg-[#322318]/80 font-cinzel text-[9.5px] tracking-[0.2em] uppercase text-[#ebd4a7]">
           <span>{GALLERY_IMAGES.length} Potret Film</span>
         </div>
         <VintageFleuronDivider className="mt-4" />
       </ScrollReveal>
 
-      {/* Mounted Polaroid / Album Collage Grid */}
-      <div className="grid grid-cols-2 gap-3.5">
+      {/* Mounted Polaroid / Album Collage Grid Popping Off Dark Album Page */}
+      <div className="relative z-10 grid grid-cols-2 gap-3.5">
         {GALLERY_IMAGES.map((src, idx) => {
           const meta = ALBUM_CAPTIONS[idx];
           const isHero = meta.isHero;
@@ -59,10 +72,10 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
               <button
                 type="button"
                 onClick={() => setSelectedImage(idx)}
-                className="group relative block w-full text-left vintage-cardstock border border-[#bfa57d] p-2.5 pb-3 shadow-[0_10px_22px_rgba(48,32,18,0.14)] cursor-pointer transition-transform duration-300 hover:-translate-y-0.5"
+                className="group relative block w-full text-left vintage-cardstock border border-[#c7ae85] p-2.5 pb-3 shadow-[0_14px_28px_rgba(10,5,2,0.5)] cursor-pointer transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <div className="relative">
-                  <PhotoAlbumCorners color="#4d3624" />
+                  <PhotoAlbumCorners color="#3d2a1b" />
                   <div
                     className={`relative w-full overflow-hidden bg-[#ddd0b8] border border-[#c7ae85] ${
                       isHero ? "aspect-[4/5]" : "aspect-[3/4]"
