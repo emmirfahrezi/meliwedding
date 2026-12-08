@@ -1,5 +1,5 @@
 -- ==============================================================================
--- SKRIP MIGRASI SUPABASE - WEDDING INVITATION (MELI & ARYA — VINTAGE CREAM)
+-- SKRIP MIGRASI SUPABASE - WEDDING INVITATION (AYU & KASEP — HEIRLOOM VINTAGE)
 -- Jalankan skrip ini langsung di SQL Editor pada Dashboard Supabase Anda
 -- ==============================================================================
 

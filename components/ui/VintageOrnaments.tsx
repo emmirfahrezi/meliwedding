@@ -1,256 +1,288 @@
 "use client";
 
 import Image from "next/image";
+import { WEDDING_DATA } from "../../utils/weddingData";
 
 /**
- * Ornate Baroque Antique Gold Oval Mirror Frame (matching Vintage Cream reference pages 2, 3, 4)
+ * Authentic Embossed Crimson Wax Seal Emblem (stamped with A & K)
  */
-export function BaroqueOvalFrame({
+export function WaxSealEmblem({
+  size = "md",
+  initials = WEDDING_DATA.coupleInitials,
+  className = "",
+}: {
+  size?: "sm" | "md" | "lg";
+  initials?: string;
+  className?: string;
+}) {
+  const dims = {
+    sm: "w-11 h-11 text-[10px]",
+    md: "w-14 h-14 text-[12px]",
+    lg: "w-16 h-16 text-[13px]",
+  }[size];
+
+  return (
+    <div
+      className={`relative inline-flex items-center justify-center rounded-full wax-seal-surface select-none ${dims} ${className}`}
+      aria-hidden="true"
+    >
+      {/* Organic imperfect melted wax outer edge */}
+      <svg
+        viewBox="0 0 100 100"
+        className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] pointer-events-none"
+      >
+        <path
+          d="M50 3 C64 2, 76 8, 86 18 C95 29, 98 42, 96 56 C94 70, 86 84, 74 91 C61 98, 44 98, 30 93 C16 87, 6 74, 4 59 C2 44, 7 26, 18 16 C29 6, 38 4, 50 3 Z"
+          fill="#6e2923"
+          fillOpacity="0.45"
+        />
+      </svg>
+      {/* Inner recessed stamp ring */}
+      <div className="relative z-10 w-[78%] h-[78%] rounded-full border border-[#e9bfb5]/45 flex items-center justify-center shadow-[inset_0_2px_4px_rgba(38,10,8,0.55)]">
+        <span className="font-cinzel font-semibold tracking-wider text-[#f7dfd3] drop-shadow-[0_1px_1px_rgba(40,10,8,0.7)]">
+          {initials}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Classic Antique Photo-Album Corner Mounts (black/bronze triangles pinning vintage prints)
+ */
+export function PhotoAlbumCorners({ color = "#4d3624" }: { color?: string }) {
+  return (
+    <>
+      <span
+        className="absolute -top-1 -left-1 w-5 h-5 pointer-events-none z-20"
+        style={{
+          background: `linear-gradient(135deg, ${color} 48%, transparent 50%)`,
+          filter: "drop-shadow(1px 1px 1px rgba(40,25,12,0.28))",
+        }}
+      />
+      <span
+        className="absolute -top-1 -right-1 w-5 h-5 pointer-events-none z-20"
+        style={{
+          background: `linear-gradient(225deg, ${color} 48%, transparent 50%)`,
+          filter: "drop-shadow(-1px 1px 1px rgba(40,25,12,0.28))",
+        }}
+      />
+      <span
+        className="absolute -bottom-1 -left-1 w-5 h-5 pointer-events-none z-20"
+        style={{
+          background: `linear-gradient(45deg, ${color} 48%, transparent 50%)`,
+          filter: "drop-shadow(1px -1px 1px rgba(40,25,12,0.28))",
+        }}
+      />
+      <span
+        className="absolute -bottom-1 -right-1 w-5 h-5 pointer-events-none z-20"
+        style={{
+          background: `linear-gradient(315deg, ${color} 48%, transparent 50%)`,
+          filter: "drop-shadow(-1px -1px 1px rgba(40,25,12,0.28))",
+        }}
+      />
+    </>
+  );
+}
+
+/**
+ * Ornate Victorian Engraving Corner Brackets for Cards & Frames
+ */
+export function VictorianCorners({ className = "text-[#9e7840]" }: { className?: string }) {
+  const cornerSvg = (flipClass: string) => (
+    <svg
+      viewBox="0 0 42 42"
+      fill="none"
+      className={`absolute w-8 h-8 pointer-events-none ${className} ${flipClass}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M2 40 L2 10 C2 5, 5 2, 10 2 L40 2"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M7 32 L7 13 C7 9, 9 7, 13 7 L32 7"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        strokeOpacity="0.65"
+      />
+      <circle cx="11.5" cy="11.5" r="1.8" fill="currentColor" />
+      <path
+        d="M15 2 C15 7, 11 11, 2 15"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeOpacity="0.75"
+      />
+    </svg>
+  );
+
+  return (
+    <>
+      {cornerSvg("top-2 left-2")}
+      {cornerSvg("top-2 right-2 -scale-x-100")}
+      {cornerSvg("bottom-2 left-2 -scale-y-100")}
+      {cornerSvg("bottom-2 right-2 -scale-x-100 -scale-y-100")}
+    </>
+  );
+}
+
+/**
+ * Vintage Letterpress Typographic Fleuron Rule (❦)
+ */
+export function VintageFleuronDivider({
+  label,
+  className = "my-6",
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`flex items-center justify-center gap-3 ${className}`}>
+      <div className="h-[1px] flex-1 max-w-[85px] bg-gradient-to-r from-transparent via-[#9e7840]/60 to-[#9e7840]/85" />
+      {label ? (
+        <span className="font-cinzel text-[10px] tracking-[0.26em] uppercase text-[#7c5d33]">
+          {label}
+        </span>
+      ) : (
+        <svg
+          width="28"
+          height="16"
+          viewBox="0 0 36 20"
+          fill="none"
+          className="text-[#9e7840]"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 3 C14 7, 10 9, 5 10 C10 11, 14 13, 18 17 C22 13, 26 11, 31 10 C26 9, 22 7, 18 3 Z"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            fill="currentColor"
+            fillOpacity="0.16"
+          />
+          <circle cx="18" cy="10" r="2.2" fill="currentColor" />
+          <circle cx="2" cy="10" r="1.2" fill="currentColor" />
+          <circle cx="34" cy="10" r="1.2" fill="currentColor" />
+        </svg>
+      )}
+      <div className="h-[1px] flex-1 max-w-[85px] bg-gradient-to-l from-transparent via-[#9e7840]/60 to-[#9e7840]/85" />
+    </div>
+  );
+}
+
+/**
+ * Vintage Perforated Postage Stamp Badge (for Postcard RSVP / Letter Header)
+ */
+export function VintagePostageStamp({
+  topText = "WEDDING POST",
+  centerText = WEDDING_DATA.coupleInitials,
+  bottomText = WEDDING_DATA.yearOnly,
+  className = "",
+}: {
+  topText?: string;
+  centerText?: string;
+  bottomText?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`inline-flex flex-col items-center justify-between w-[66px] h-[78px] p-1.5 bg-[#f7f0e1] border-2 border-dashed border-[#a68657] shadow-xs select-none ${className}`}
+      aria-hidden="true"
+    >
+      <div className="w-full h-full border border-[#8e6d3f]/70 flex flex-col items-center justify-between py-1 px-0.5 bg-[#efe4cf]/65">
+        <span className="font-montserrat text-[6.5px] font-semibold tracking-[0.12em] uppercase text-[#6e5232]">
+          {topText}
+        </span>
+        <span className="font-cinzel text-[13px] font-semibold tracking-wider text-[#7b312b]">
+          {centerText}
+        </span>
+        <span className="font-cinzel text-[7.5px] tracking-[0.2em] text-[#6e5232]">
+          {bottomText}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Vintage Circular Rubber Postmark Stamp (e.g., "2021 • MEMORIES")
+ */
+export function VintagePostmark({
+  year,
+  subtitle = "KENANGAN",
+  className = "",
+}: {
+  year: string;
+  subtitle?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`inline-flex flex-col items-center justify-center w-14 h-14 rounded-full border-[1.5px] border-double border-[#7b312b]/65 text-[#7b312b]/80 -rotate-12 select-none bg-[#f6efe2]/70 ${className}`}
+    >
+      <span className="font-montserrat text-[6.5px] tracking-[0.16em] uppercase">
+        {subtitle}
+      </span>
+      <span className="font-cinzel font-bold text-xs tracking-wider leading-tight border-y border-[#7b312b]/40 px-1 my-0.5">
+        {year}
+      </span>
+      <span className="font-montserrat text-[6px] tracking-[0.18em]">✦ ✦</span>
+    </div>
+  );
+}
+
+/**
+ * Authentic 1920s Studio Cabinet Card Portrait Frame (distinct from Oriana oval!)
+ */
+export function VintageCabinetPortrait({
   src,
   alt,
-  withFloralCluster = false,
+  caption,
+  tilt = "left",
   priority = false,
-  sizeClass = "w-[225px] h-[290px]",
 }: {
   src: string;
   alt: string;
-  withFloralCluster?: boolean;
+  caption?: string;
+  tilt?: "left" | "right" | "none";
   priority?: boolean;
-  sizeClass?: string;
 }) {
-  return (
-    <div className={`relative mx-auto flex items-center justify-center ${sizeClass}`}>
-      {/* Subtle antique warm glow behind frame */}
-      <div className="absolute inset-4 rounded-full bg-[#c9ad79]/15 blur-xl pointer-events-none" />
+  const rotateClass =
+    tilt === "left"
+      ? "-rotate-[1deg] hover:rotate-0"
+      : tilt === "right"
+        ? "rotate-[1deg] hover:rotate-0"
+        : "";
 
-      {/* Photo clipped neatly into oval */}
-      <div className="relative w-[80%] h-[82%] rounded-[50%] overflow-hidden shadow-[inset_0_0_24px_rgba(75,57,42,0.28)] border-2 border-[#c2a062]/70 bg-[#e8dfd0]">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 430px) 60vw, 240px"
-          className="object-cover object-top transition-transform duration-700 hover:scale-105"
-        />
-        <div className="absolute inset-0 rounded-[50%] shadow-[inset_0_0_18px_rgba(58,41,25,0.28)] pointer-events-none" />
+  return (
+    <div
+      className={`relative mx-auto w-full max-w-[264px] bg-[#f8f2e6] p-3 pb-4 border border-[#c8b28d] shadow-[0_14px_30px_rgba(48,32,18,0.18)] transition-transform duration-500 ${rotateClass}`}
+    >
+      {/* Embossed Inner Cardstock Rule */}
+      <div className="relative border border-[#b49664]/65 p-1.5 bg-[#efe4d0]">
+        <PhotoAlbumCorners color="#543b27" />
+        <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#ddd0b8]">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 430px) 68vw, 250px"
+            className="object-cover object-top vintage-photo-tone transition-transform duration-700 hover:scale-105"
+          />
+          {/* Subtle antique daguerreotype edge darkening */}
+          <div className="absolute inset-0 shadow-[inset_0_0_26px_rgba(46,29,15,0.34)] pointer-events-none" />
+        </div>
       </div>
 
-      {/* Ornate Baroque Gold Filigree SVG Border */}
-      <svg
-        viewBox="0 0 260 330"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_6px_12px_rgba(75,57,42,0.18)]"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="antiqueGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#e5cf9c" />
-            <stop offset="35%" stopColor="#b89251" />
-            <stop offset="68%" stopColor="#8d6b36" />
-            <stop offset="100%" stopColor="#d7ba7e" />
-          </linearGradient>
-          <linearGradient id="antiqueGoldHighlight" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#f3e2ba" />
-            <stop offset="50%" stopColor="#aa8445" />
-            <stop offset="100%" stopColor="#775829" />
-          </linearGradient>
-        </defs>
-
-        {/* Outer beaded & molded oval ring */}
-        <ellipse
-          cx="130"
-          cy="165"
-          rx="105"
-          ry="136"
-          stroke="url(#antiqueGoldGrad)"
-          strokeWidth="6.5"
-        />
-        <ellipse
-          cx="130"
-          cy="165"
-          rx="111"
-          ry="142"
-          stroke="url(#antiqueGoldHighlight)"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-        />
-        <ellipse
-          cx="130"
-          cy="165"
-          rx="98"
-          ry="129"
-          stroke="#7f5f30"
-          strokeWidth="1.2"
-          strokeOpacity="0.65"
-        />
-
-        {/* Top Crown Crest */}
-        <path
-          d="M102 32 C108 16, 121 10, 130 6 C139 10, 152 16, 158 32 C148 25, 138 24, 130 29 C122 24, 112 25, 102 32 Z"
-          fill="url(#antiqueGoldGrad)"
-          stroke="#755628"
-          strokeWidth="1"
-        />
-        <circle cx="130" cy="18" r="4" fill="#f5e7c6" stroke="#8d6b36" strokeWidth="1" />
-        <path
-          d="M84 42 C92 31, 102 28, 111 33 M176 42 C168 31, 158 28, 149 33"
-          stroke="url(#antiqueGoldGrad)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-
-        {/* Bottom Filigree Crest */}
-        <path
-          d="M104 298 C110 314, 121 320, 130 324 C139 320, 150 314, 156 298 C146 305, 138 306, 130 301 C122 306, 114 305, 104 298 Z"
-          fill="url(#antiqueGoldGrad)"
-          stroke="#755628"
-          strokeWidth="1"
-        />
-        <circle cx="130" cy="312" r="3.5" fill="#f5e7c6" stroke="#8d6b36" strokeWidth="1" />
-
-        {/* Left & Right Baroque Scroll Flourishes */}
-        <path
-          d="M24 140 C12 148, 12 182, 24 190 C18 176, 18 154, 24 140 Z"
-          fill="url(#antiqueGoldGrad)"
-        />
-        <path
-          d="M236 140 C248 148, 248 182, 236 190 C242 176, 242 154, 236 140 Z"
-          fill="url(#antiqueGoldGrad)"
-        />
-        <circle cx="20" cy="165" r="3.2" fill="#f3e2ba" stroke="#8d6b36" strokeWidth="1" />
-        <circle cx="240" cy="165" r="3.2" fill="#f3e2ba" stroke="#8d6b36" strokeWidth="1" />
-
-        {/* Corner Acanthus Scrolls */}
-        <path
-          d="M44 74 C34 78, 30 92, 36 102 M216 74 C226 78, 230 92, 224 102 M44 256 C34 252, 30 238, 36 228 M216 256 C226 252, 230 238, 224 228"
-          stroke="url(#antiqueGoldGrad)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Optional delicate cream floral bouquet at bottom of mirror (Page 2) */}
-      {withFloralCluster && (
-        <svg
-          viewBox="0 0 220 76"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-[195px] h-auto pointer-events-none"
-          aria-hidden="true"
-        >
-          {/* Sage leaves */}
-          <path d="M52 46 C34 42, 20 32, 12 22 C26 24, 42 32, 54 42 Z" fill="#9ba696" fillOpacity="0.82" />
-          <path d="M168 46 C186 42, 200 32, 208 22 C194 24, 178 32, 166 42 Z" fill="#9ba696" fillOpacity="0.82" />
-          <path d="M68 54 C48 58, 30 56, 18 48 C34 45, 52 46, 68 50 Z" fill="#82907d" fillOpacity="0.72" />
-          <path d="M152 54 C172 58, 190 56, 202 48 C186 45, 168 46, 152 50 Z" fill="#82907d" fillOpacity="0.72" />
-          {/* Cream roses */}
-          <circle cx="82" cy="44" r="14" fill="#f7f0e2" stroke="#c9ad79" strokeWidth="1" />
-          <circle cx="82" cy="44" r="8" fill="#efe3cd" stroke="#b89352" strokeWidth="0.8" />
-          <circle cx="138" cy="44" r="14" fill="#f7f0e2" stroke="#c9ad79" strokeWidth="1" />
-          <circle cx="138" cy="44" r="8" fill="#efe3cd" stroke="#b89352" strokeWidth="0.8" />
-          <circle cx="110" cy="40" r="18" fill="#fdfaf3" stroke="#c2a062" strokeWidth="1.2" />
-          <circle cx="110" cy="40" r="11" fill="#f3e8d2" stroke="#b89352" strokeWidth="0.9" />
-          <circle cx="110" cy="40" r="5" fill="#d9be8b" />
-          {/* Tiny accent buds */}
-          <circle cx="62" cy="36" r="5" fill="#f8efe2" stroke="#c6a972" strokeWidth="0.8" />
-          <circle cx="158" cy="36" r="5" fill="#f8efe2" stroke="#c6a972" strokeWidth="0.8" />
-          <circle cx="96" cy="55" r="6" fill="#f6ecdc" stroke="#c6a972" strokeWidth="0.8" />
-          <circle cx="124" cy="55" r="6" fill="#f6ecdc" stroke="#c6a972" strokeWidth="0.8" />
-        </svg>
+      {/* Engraved Studio Footnote Caption */}
+      {caption && (
+        <div className="mt-3 text-center">
+          <p className="font-cormorant italic text-[13px] tracking-[0.08em] text-[#6d5239]">
+            {caption}
+          </p>
+        </div>
       )}
     </div>
-  );
-}
-
-/**
- * Minimalist Dove / Bird Line-Art Divider (matching Page 5 between Akad Nikah, Resepsi & Countdown)
- */
-export function DoveDivider({ className = "my-6" }: { className?: string }) {
-  return (
-    <div className={`flex items-center justify-center gap-4 ${className}`}>
-      <div className="h-[1px] flex-1 max-w-[92px] bg-[#765d45]/35" />
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="text-[#6a523b]"
-        aria-hidden="true"
-      >
-        <path
-          d="M11 22 C13 15, 20 11, 27 11 C25 14, 24 16, 26 18 C22 18, 19 20, 17 24 C15 27, 15 30, 18 33 C13 31, 10 27, 11 22 Z"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M16 17 C13 13, 13 9, 17 7 C18 11, 20 13, 22 14"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M27 11 L30 12 L27 13.5"
-          stroke="currentColor"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <div className="h-[1px] flex-1 max-w-[92px] bg-[#765d45]/35" />
-    </div>
-  );
-}
-
-/**
- * Delicate Botanical Floral Spray Divider (matching Page 2 bottom)
- */
-export function FloralSprayDivider({ className = "my-5" }: { className?: string }) {
-  return (
-    <div className={`flex justify-center ${className}`} aria-hidden="true">
-      <svg width="160" height="36" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 22 C30 18, 48 16, 66 20" stroke="#9ba696" strokeWidth="1.3" strokeLinecap="round" />
-        <path d="M168 22 C150 18, 132 16, 114 20" stroke="#9ba696" strokeWidth="1.3" strokeLinecap="round" />
-        <ellipse cx="36" cy="17" rx="8" ry="3.2" transform="rotate(-15 36 17)" fill="#9ba696" fillOpacity="0.65" />
-        <ellipse cx="48" cy="24" rx="7" ry="2.8" transform="rotate(18 48 24)" fill="#889683" fillOpacity="0.55" />
-        <ellipse cx="144" cy="17" rx="8" ry="3.2" transform="rotate(15 144 17)" fill="#9ba696" fillOpacity="0.65" />
-        <ellipse cx="132" cy="24" rx="7" ry="2.8" transform="rotate(-18 132 24)" fill="#889683" fillOpacity="0.55" />
-        <circle cx="72" cy="21" r="7" fill="#f7f0e2" stroke="#c2a062" strokeWidth="0.9" />
-        <circle cx="108" cy="21" r="7" fill="#f7f0e2" stroke="#c2a062" strokeWidth="0.9" />
-        <circle cx="90" cy="19" r="10" fill="#fdfaf2" stroke="#b89352" strokeWidth="1.1" />
-        <circle cx="90" cy="19" r="4.5" fill="#dfcaa0" />
-        <circle cx="58" cy="15" r="3" fill="#e8d6b2" />
-        <circle cx="122" cy="15" r="3" fill="#e8d6b2" />
-      </svg>
-    </div>
-  );
-}
-
-/**
- * Dusty Mauve Corner Botanical Flourish (matching Page 5 top left/right arch corners)
- */
-export function DustyMauveCorner({ side }: { side: "left" | "right" }) {
-  return (
-    <svg
-      viewBox="0 0 110 110"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`absolute top-2 ${side === "left" ? "left-1" : "right-1 -scale-x-100"} w-20 h-20 pointer-events-none opacity-65`}
-      aria-hidden="true"
-    >
-      <path d="M8 92 C14 60, 32 34, 62 18" stroke="#b6879d" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M18 68 C6 58, 8 42, 22 40 C22 52, 22 60, 18 68 Z" fill="#c79bb0" fillOpacity="0.7" />
-      <path d="M32 48 C22 36, 28 20, 42 22 C40 34, 37 42, 32 48 Z" fill="#b6879d" fillOpacity="0.65" />
-      <path d="M48 30 C44 16, 56 6, 68 12 C62 22, 56 26, 48 30 Z" fill="#cfa6b9" fillOpacity="0.72" />
-      <path d="M30 62 C44 58, 56 64, 58 76 C46 74, 38 69, 30 62 Z" fill="#cfa6b9" fillOpacity="0.55" />
-      <path d="M46 44 C60 40, 72 44, 76 54 C64 53, 55 49, 46 44 Z" fill="#c79bb0" fillOpacity="0.5" />
-      <circle cx="72" cy="24" r="2.2" fill="#d7be89" />
-      <circle cx="24" cy="82" r="2" fill="#d7be89" />
-    </svg>
   );
 }

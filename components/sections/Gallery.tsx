@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import ScrollReveal from "../ui/ScrollReveal";
+import {
+  PhotoAlbumCorners,
+  VintageFleuronDivider,
+} from "../ui/VintageOrnaments";
 
-// 100% unik — tidak duplikat dengan Cover, Quote, GroomBride, maupun LoveStory
+// 100% unik — tidak duplikat dengan Cover, IntroQuote, GroomBride, maupun LoveStory
 export const GALLERY_IMAGES: string[] = [
   "/aset_gambar/gallery-1.webp",
   "/aset_gambar/gallery-2.webp",
@@ -11,21 +15,12 @@ export const GALLERY_IMAGES: string[] = [
   "/aset_gambar/gallery-4.webp",
 ];
 
-const CARD_METAS: Record<
-  number,
-  { eyebrow: string; title: string; isHero: boolean }
-> = {
-  0: {
-    eyebrow: "THE PORTRAIT",
-    title: "A Timeless Beginning",
-    isHero: true,
-  },
-  3: {
-    eyebrow: "SACRED LOVE",
-    title: "Two Souls, One Rhythm",
-    isHero: true,
-  },
-};
+const ALBUM_CAPTIONS = [
+  { frameNo: "FRAME 01A", caption: "Awal yang Abadi", isHero: true },
+  { frameNo: "FRAME 02A", caption: "Langkah Bersama", isHero: false },
+  { frameNo: "FRAME 03A", caption: "Janji Suci", isHero: false },
+  { frameNo: "FRAME 04A", caption: "Dua Hati Satu Irama", isHero: true },
+];
 
 interface GalleryProps {
   setSelectedImage: (idx: number) => void;
@@ -33,25 +28,26 @@ interface GalleryProps {
 
 export default function Gallery({ setSelectedImage }: GalleryProps) {
   return (
-    <section className="px-5 py-16 border-t border-[#cbb89d]/45 relative">
-      {/* Header matching Vintage Cream Page 7 ("OUR MEMORIES") */}
+    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
+      {/* Vintage Photo Album Masthead */}
       <ScrollReveal direction="up" className="text-center mb-8">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-[#8a7259]">
-          Captured Timelessly
+        <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#7b312b]">
+          Arsip Potret Klasik
         </p>
-        <h2 className="font-cinzel text-[26px] tracking-[0.18em] text-[#5d4735] mt-1">
-          OUR MEMORIES
+        <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#3a281a] mt-1">
+          ALBUM KENANGAN
         </h2>
-        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f0e7d8] border border-[#d6c2a1] text-[10px] tracking-[0.18em] uppercase text-[#765d45]">
-          <span>{GALLERY_IMAGES.length} Moments</span>
+        <div className="mt-2 inline-flex items-center gap-2 px-3 py-0.5 border border-[#b49664] bg-[#f6efe2] font-cinzel text-[9.5px] tracking-[0.2em] uppercase text-[#6d5239]">
+          <span>{GALLERY_IMAGES.length} Potret Film</span>
         </div>
+        <VintageFleuronDivider className="mt-4" />
       </ScrollReveal>
 
-      {/* Editorial 2-Column Vintage Bento Collage Grid */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* Mounted Polaroid / Album Collage Grid */}
+      <div className="grid grid-cols-2 gap-3.5">
         {GALLERY_IMAGES.map((src, idx) => {
-          const meta = CARD_METAS[idx];
-          const isHero = Boolean(meta?.isHero);
+          const meta = ALBUM_CAPTIONS[idx];
+          const isHero = meta.isHero;
 
           return (
             <ScrollReveal
@@ -63,62 +59,39 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
               <button
                 type="button"
                 onClick={() => setSelectedImage(idx)}
-                className={`group relative block w-full overflow-hidden text-left bg-[#e6dccb] shadow-[0_8px_22px_rgba(75,57,42,0.12)] cursor-pointer ${
-                  isHero
-                    ? "aspect-[4/5] rounded-2xl border border-[#c7ab76]/70"
-                    : "aspect-[3/4] rounded-xl border border-[#d8c7af]"
-                }`}
+                className="group relative block w-full text-left vintage-cardstock border border-[#bfa57d] p-2.5 pb-3 shadow-[0_10px_22px_rgba(48,32,18,0.14)] cursor-pointer transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <Image
-                  src={src}
-                  alt={`Our Memories ${idx + 1}`}
-                  fill
-                  sizes={
-                    isHero
-                      ? "(max-width: 430px) 92vw, 390px"
-                      : "(max-width: 430px) 46vw, 190px"
-                  }
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
+                <div className="relative">
+                  <PhotoAlbumCorners color="#4d3624" />
+                  <div
+                    className={`relative w-full overflow-hidden bg-[#ddd0b8] border border-[#c7ae85] ${
+                      isHero ? "aspect-[4/5]" : "aspect-[3/4]"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt={`Album Kenangan ${idx + 1} — ${meta.caption}`}
+                      fill
+                      sizes={
+                        isHero
+                          ? "(max-width: 430px) 90vw, 370px"
+                          : "(max-width: 430px) 44vw, 180px"
+                      }
+                      className="object-cover object-center vintage-photo-tone transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 shadow-[inset_0_0_22px_rgba(46,29,15,0.28)] pointer-events-none" />
+                  </div>
+                </div>
 
-                {/* Subtle warm vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2b1f15]/60 via-transparent to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
-
-                {/* Hero Card Ornaments & Editorial Caption */}
-                {isHero && meta && (
-                  <>
-                    <span className="absolute top-3 left-3 w-4 h-4 border-t border-l border-[#f2dec0]/75 pointer-events-none" />
-                    <span className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#f2dec0]/75 pointer-events-none" />
-                    <span className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#f2dec0]/75 pointer-events-none" />
-                    <span className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-[#f2dec0]/75 pointer-events-none" />
-
-                    <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-[#fbf8f2]">
-                      <div>
-                        <p className="text-[9px] tracking-[0.26em] uppercase text-[#edd8b5]">
-                          {meta.eyebrow}
-                        </p>
-                        <p className="font-cormorant italic text-xl leading-tight mt-0.5">
-                          {meta.title}
-                        </p>
-                      </div>
-                      <span className="w-8 h-8 rounded-full bg-[#765d45]/80 border border-[#edd8b5]/50 flex items-center justify-center backdrop-blur-xs">
-                        <svg
-                          className="w-3.5 h-3.5 text-[#fbf8f2]"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.8}
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </>
-                )}
+                {/* Vintage Film-Sheet Footnote & Caption */}
+                <div className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
+                  <span className="font-cormorant italic text-[14px] text-[#3a281a] truncate">
+                    {meta.caption}
+                  </span>
+                  <span className="font-mono text-[8.5px] tracking-widest text-[#8a6d48] flex-shrink-0">
+                    {meta.frameNo}
+                  </span>
+                </div>
               </button>
             </ScrollReveal>
           );

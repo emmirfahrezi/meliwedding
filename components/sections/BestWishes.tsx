@@ -2,6 +2,11 @@
 
 import Image from "next/image";
 import ScrollReveal from "../ui/ScrollReveal";
+import {
+  VictorianCorners,
+  VintageFleuronDivider,
+  WaxSealEmblem,
+} from "../ui/VintageOrnaments";
 import { WEDDING_DATA } from "../../utils/weddingData";
 
 export interface WishItem {
@@ -56,27 +61,29 @@ export default function BestWishes({
 
   return (
     <>
-      {/* BEST WISHES SECTION */}
-      <section className="px-6 py-16 border-t border-[#cbb89d]/45 relative">
+      {/* ANTIQUE GUESTBOOK — BUKU TAMU & DOA */}
+      <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
         <ScrollReveal direction="up" className="text-center mb-8">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#8a7259]">
-            Prayers &amp; Blessings
+          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#7b312b]">
+            Untaian Doa Restu
           </p>
-          <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#5d4735] mt-1">
-            BEST WISHES
+          <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#3a281a] mt-1">
+            BUKU TAMU &amp; DOA
           </h2>
-          <div className="w-14 h-[1px] bg-[#b89352]/65 mx-auto mt-3" />
+          <VintageFleuronDivider className="mt-4" />
         </ScrollReveal>
 
-        {/* Form Ucapan */}
+        {/* Lined Parchment Wish Form */}
         <ScrollReveal direction="up">
           <form
             onSubmit={handleWishSubmit}
-            className="rounded-2xl bg-[#fcf9f2]/92 border border-[#decfae] p-5 shadow-[0_10px_28px_rgba(75,57,42,0.08)] space-y-3.5"
+            className="relative vintage-cardstock border border-[#b99d73] p-5 space-y-3.5"
           >
+            <VictorianCorners className="text-[#9e7840]/70" />
+
             <div>
-              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#6a523b] mb-1">
-                Nama Anda
+              <label className="block font-cinzel text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#6d5239] mb-1">
+                Nama Pengirim
               </label>
               <input
                 type="text"
@@ -84,19 +91,19 @@ export default function BestWishes({
                 maxLength={60}
                 value={newWishName}
                 onChange={(e) => setNewWishName(e.target.value)}
-                placeholder="Nama lengkap atau panggilan"
-                className="w-full rounded-xl bg-[#f7f2e8] border border-[#d6c2a1] focus:border-[#765d45] focus:outline-none px-3.5 py-2.5 text-sm text-[#4b392a] placeholder:text-[#a28f7a]"
+                placeholder="Nama lengkap atau panggilan..."
+                className="w-full bg-transparent border-b border-dashed border-[#9e7840] focus:border-[#7b312b] focus:outline-none px-1 py-2 font-cormorant text-[17px] text-[#3a281a] placeholder:text-[#9c8469] placeholder:italic"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#6a523b] mb-1">
+              <label className="block font-cinzel text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#6d5239] mb-1">
                 Hubungan
               </label>
               <select
                 value={newWishRelation}
                 onChange={(e) => setNewWishRelation(e.target.value)}
-                className="w-full rounded-xl bg-[#f7f2e8] border border-[#d6c2a1] focus:border-[#765d45] focus:outline-none px-3.5 py-2.5 text-sm text-[#4b392a]"
+                className="w-full bg-[#efe6d5]/70 border border-[#bfa57d] focus:border-[#7b312b] focus:outline-none px-3 py-2 text-sm text-[#3a281a] rounded-xs"
               >
                 <option value="Sahabat">Sahabat</option>
                 <option value="Teman">Teman</option>
@@ -106,7 +113,7 @@ export default function BestWishes({
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#6a523b] mb-1">
+              <label className="block font-cinzel text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#6d5239] mb-1">
                 Ucapan &amp; Doa
               </label>
               <textarea
@@ -115,56 +122,55 @@ export default function BestWishes({
                 maxLength={300}
                 value={newWishMessage}
                 onChange={(e) => setNewWishMessage(e.target.value)}
-                placeholder="Tuliskan ucapan serta doa terbaik untuk kedua mempelai..."
-                className="w-full rounded-xl bg-[#f7f2e8] border border-[#d6c2a1] focus:border-[#765d45] focus:outline-none px-3.5 py-2.5 text-sm text-[#4b392a] placeholder:text-[#a28f7a] resize-none"
+                placeholder="Tuliskan ucapan serta doa terbaik untuk Ayu & Kasep..."
+                className="w-full vintage-lined-paper bg-[#f8f3e8]/70 border border-[#c7ae85] focus:border-[#7b312b] focus:outline-none px-3 py-2 font-cormorant italic text-[16px] leading-[28px] text-[#3a281a] placeholder:text-[#9c8469] resize-none"
               />
             </div>
 
             {wishSuccess && (
-              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs text-emerald-800 text-center">
-                Terima kasih! Ucapan &amp; doa Anda telah ditambahkan.
+              <div className="bg-emerald-50 border border-emerald-300 px-3.5 py-2 text-xs text-emerald-900 text-center">
+                Terima kasih! Ucapan &amp; doa Anda telah tertulis di buku tamu.
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-full bg-[#765d45] hover:bg-[#5e4834] text-[#fbf8f2] text-xs font-medium uppercase tracking-[0.16em] shadow-[0_6px_16px_rgba(75,57,42,0.18)] border border-[#d7be89]/40 transition-all active:scale-[0.99] cursor-pointer"
+              className="w-full py-2.5 rounded-sm bg-[#3a281a] hover:bg-[#553b27] text-[#f7ecd7] font-cinzel text-[10.5px] font-semibold uppercase tracking-[0.2em] border border-[#c9a76a]/50 transition-colors cursor-pointer"
             >
-              Kirim Ucapan
+              Tuliskan Ucapan
             </button>
           </form>
         </ScrollReveal>
 
-        {/* Live Paginated Wishes List */}
-        <div className="mt-7 space-y-3">
+        {/* Paginated Guestbook Entries */}
+        <div className="mt-7 space-y-3.5">
           {paginatedWishes.length === 0 ? (
-            <div className="rounded-2xl bg-[#fcf9f2]/80 border border-[#e2d4be] p-6 text-center text-xs text-[#8a7259]">
-              Jadilah yang pertama menuliskan ucapan &amp; doa restu untuk{" "}
-              {WEDDING_DATA.coupleShort}.
+            <div className="vintage-cardstock border border-dashed border-[#bfa57d] p-6 text-center font-cormorant italic text-base text-[#7c634b]">
+              Jadilah yang pertama menuliskan doa restu untuk {WEDDING_DATA.coupleShort}.
             </div>
           ) : (
             paginatedWishes.map((wish) => (
               <div
                 key={wish.id}
-                className="rounded-2xl bg-[#fcf9f2]/92 border border-[#e2d4be] p-4 shadow-[0_4px_14px_rgba(75,57,42,0.05)]"
+                className="vintage-cardstock border border-[#c7ae85] p-4"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#765d45] text-[#fbf8f2] font-cinzel text-xs font-semibold flex items-center justify-center flex-shrink-0 border border-[#d7be89]/50">
+                  <div className="w-9 h-9 rounded-full wax-seal-surface text-[#f8e1d7] font-cinzel text-[11px] font-semibold flex items-center justify-center flex-shrink-0 border border-[#e3bfae]/40">
                     {getInitials(wish.name)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-cormorant font-semibold text-lg leading-tight text-[#4b392a] truncate">
+                    <div className="flex items-baseline justify-between gap-2 border-b border-dashed border-[#d2be9d] pb-1">
+                      <h4 className="font-cormorant font-bold text-[19px] leading-tight text-[#3a281a] truncate">
                         {wish.name}
                       </h4>
-                      <span className="text-[10px] text-[#96826e] flex-shrink-0">
+                      <span className="font-mono text-[9.5px] text-[#8a6d48] flex-shrink-0">
                         {wish.time}
                       </span>
                     </div>
-                    <span className="inline-block text-[9.5px] uppercase tracking-[0.15em] text-[#8a7259] bg-[#f1e8d8] px-2 py-0.5 rounded-full mt-0.5">
+                    <span className="inline-block font-cinzel text-[8.5px] uppercase tracking-[0.18em] text-[#7b312b] mt-1">
                       {wish.relation}
                     </span>
-                    <p className="font-montserrat text-[12px] leading-relaxed text-[#5d4735] mt-2 break-words">
+                    <p className="font-cormorant italic text-[15.5px] leading-relaxed text-[#4d3624] mt-1.5 break-words">
                       &ldquo;{wish.message}&rdquo;
                     </p>
                   </div>
@@ -174,14 +180,14 @@ export default function BestWishes({
           )}
         </div>
 
-        {/* Pagination Controls */}
+        {/* Pagination */}
         {totalPages > 1 && (
           <div className="mt-5 flex items-center justify-center gap-1.5">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-3 py-1.5 rounded-lg text-[11px] font-medium border border-[#d6c2a1] bg-[#fcf9f2] text-[#6a523b] disabled:opacity-40 hover:bg-[#efe6d6] cursor-pointer disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-xs font-cinzel text-[10px] font-semibold border border-[#bfa57d] bg-[#f6efe2] text-[#553e2b] disabled:opacity-40 hover:bg-[#e8dcc7] cursor-pointer disabled:cursor-not-allowed"
             >
               Prev
             </button>
@@ -190,10 +196,10 @@ export default function BestWishes({
                 key={page}
                 type="button"
                 onClick={() => setCurrentPage(page)}
-                className={`w-8 h-8 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
+                className={`w-8 h-8 rounded-xs font-cinzel text-[11px] font-semibold border transition-colors cursor-pointer ${
                   page === safePage
-                    ? "bg-[#765d45] text-[#fbf8f2] border-[#765d45]"
-                    : "bg-[#fcf9f2] text-[#6a523b] border-[#d6c2a1] hover:bg-[#efe6d6]"
+                    ? "bg-[#7b312b] text-[#fbf4e8] border-[#7b312b]"
+                    : "bg-[#f6efe2] text-[#553e2b] border-[#bfa57d] hover:bg-[#e8dcc7]"
                 }`}
               >
                 {page}
@@ -203,7 +209,7 @@ export default function BestWishes({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 rounded-lg text-[11px] font-medium border border-[#d6c2a1] bg-[#fcf9f2] text-[#6a523b] disabled:opacity-40 hover:bg-[#efe6d6] cursor-pointer disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-xs font-cinzel text-[10px] font-semibold border border-[#bfa57d] bg-[#f6efe2] text-[#553e2b] disabled:opacity-40 hover:bg-[#e8dcc7] cursor-pointer disabled:cursor-not-allowed"
             >
               Next
             </button>
@@ -211,44 +217,42 @@ export default function BestWishes({
         )}
       </section>
 
-      {/* CLOSING THANK YOU & ANTIQUE FOUNTAIN ILLUSTRATION (Matching Vintage Cream Page 9) */}
-      <section className="pt-14 pb-0 text-center bg-[#f7f4ea] border-t border-[#cbb89d]/45 overflow-hidden">
+      {/* HEIRLOOM CLOSING FINALE & ANTIQUE GARDEN FOUNTAIN */}
+      <section className="pt-14 pb-0 text-center bg-[#f4ece0] border-t border-double border-[#bda37c]/75 overflow-hidden">
         <ScrollReveal direction="up" className="px-7 flex flex-col items-center">
-          {/* Monogram Medallion */}
-          <div className="w-16 h-16 rounded-full border border-[#c2a062]/70 bg-[#fcf9f2] shadow-sm flex items-center justify-center mb-6">
-            <span className="font-cinzel text-sm tracking-widest text-[#6a523b]">
-              {WEDDING_DATA.coupleInitials}
-            </span>
-          </div>
+          <WaxSealEmblem size="lg" className="mb-5" />
 
-          <p className="font-cormorant text-[16px] leading-[1.7] text-[#4b392a] max-w-[310px]">
+          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.28em] text-[#7b312b] mb-3">
+            Terima Kasih
+          </p>
+
+          <p className="font-cormorant italic text-[16.5px] leading-[1.72] text-[#3a281a] max-w-[315px]">
             {WEDDING_DATA.closing.message}
           </p>
 
-          <h3 className="font-alex-brush text-[42px] leading-tight text-[#6a523b] mt-6">
+          <VintageFleuronDivider className="my-5 w-full" />
+
+          <p className="font-cinzel text-[9.5px] tracking-[0.26em] uppercase text-[#7c5d33]">
+            Kami Yang Berbahagia
+          </p>
+          <h3 className="font-alex-brush text-[48px] leading-[1.1] text-[#3a281a] mt-1">
             {WEDDING_DATA.coupleShort}
           </h3>
-
-          <div className="mt-7 flex flex-col items-center">
-            <p className="font-montserrat text-[10px] tracking-[0.2em] uppercase text-[#8a7259]">
-              {WEDDING_DATA.closing.brandLabel}
-            </p>
-            <span className="font-cormorant italic text-lg text-[#9a7b49] mt-0.5">
-              {WEDDING_DATA.closing.studioName}
-            </span>
-          </div>
+          <p className="font-cinzel text-[10px] tracking-[0.28em] text-[#7b312b] mt-1">
+            {WEDDING_DATA.romanDate}
+          </p>
         </ScrollReveal>
 
-        {/* Romantic Vintage Watercolor Garden Fountain & Wildflower Border */}
-        <div className="relative w-full aspect-[16/9] mt-4">
+        {/* Seamless Vintage Watercolor Classical Garden Fountain */}
+        <div className="relative w-full aspect-[16/9] mt-5">
           <Image
             src="/aset_gambar/ornament-fountain.webp"
-            alt="Vintage Classical Garden Fountain Ornament"
+            alt="Ilustrasi Air Mancur Taman Klasik"
             fill
             sizes="(max-width: 430px) 100vw, 430px"
-            className="object-cover object-bottom"
+            className="object-cover object-bottom sepia-[0.14]"
           />
-          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#f7f4ea] to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#f4ece0] to-transparent pointer-events-none" />
         </div>
       </section>
     </>

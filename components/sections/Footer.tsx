@@ -6,9 +6,9 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="px-6 py-5 border-t border-[#d8c7af]/70 bg-[#efe7d9] text-center">
-      <p className="font-montserrat text-[10px] tracking-[0.2em] uppercase text-[#6a523b]">
-        &copy; {year} {WEDDING_DATA.coupleShort} &middot; {WEDDING_DATA.closing.studioName}
+    <footer className="px-6 py-5 border-t border-double border-[#bda37c] bg-[#e6dac4] text-center">
+      <p className="font-cinzel text-[9.5px] tracking-[0.22em] uppercase text-[#553e2b]">
+        &copy; {year} {WEDDING_DATA.coupleShort} &bull; {WEDDING_DATA.closing.studioName}
       </p>
     </footer>
   );

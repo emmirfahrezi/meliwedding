@@ -28,6 +28,9 @@ const alexBrush = Alex_Brush({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://meliwedding.vercel.app"
+  ),
   title: `The Wedding of ${WEDDING_DATA.coupleShort}`,
   description: `Undangan Pernikahan ${WEDDING_DATA.coupleShort} — Save the Date, ${WEDDING_DATA.events.akad.dayDate}`,
   openGraph: {
@@ -37,11 +40,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.png?v=1", sizes: "192x192", type: "image/png" },
-      { url: "/favicon.ico?v=1", sizes: "any" },
+      { url: "/icon.png?v=2", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
     ],
-    shortcut: ["/favicon.ico?v=1"],
-    apple: [{ url: "/apple-icon.png?v=1", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=2"],
+    apple: [{ url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -55,7 +58,7 @@ export default function RootLayout({
       lang="id"
       className={`${cinzel.variable} ${cormorant.variable} ${montserrat.variable} ${alexBrush.variable} antialiased overflow-x-clip`}
     >
-      <body className="min-h-dvh bg-[#231c16] text-[#4b392a] flex flex-col font-montserrat overflow-x-clip">
+      <body className="min-h-dvh bg-[#1c1510] text-[#3a281a] flex flex-col font-montserrat overflow-x-clip">
         {children}
       </body>
     </html>

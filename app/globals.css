@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #231c16;
-  --foreground: #4b392a;
-  --cream-canvas: #f7f3e8;
-  --cream-soft: #f3ede1;
-  --cream-card: #fcf9f2;
-  --sepia-ink: #4b392a;
-  --sepia-muted: #7c6753;
-  --taupe-accent: #765d45;
-  --taupe-dark: #5e4834;
-  --gold-antique: #b89352;
-  --gold-light: #d7be89;
+  --background: #1c1510;
+  --foreground: #3a281a;
+  --parchment-base: #efe6d5;
+  --parchment-light: #f6efe2;
+  --parchment-aged: #e5d8c1;
+  --sepia-ink: #3a281a;
+  --sepia-body: #553e2b;
+  --sepia-muted: #7c634b;
+  --brass-gold: #9e7840;
+  --brass-light: #c9a76a;
+  --wax-burgundy: #7b312b;
+  --wax-burgundy-dark: #5e221d;
   --font-cinzel: "Cinzel", serif;
   --font-cormorant: "Cormorant Garamond", serif;
   --font-montserrat: "Montserrat", sans-serif;
@@ -33,65 +34,125 @@
   }
 }
 
-/* Vintage Cream Silk Pleated Curtain Texture */
+/* Aged Heirloom Parchment Paper + Tea-Stain Vignette + Subtle Tactile Grain */
+.heirloom-parchment {
+  background-color: #efe6d5;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(252, 248, 238, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(163, 128, 86, 0.22) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 63, 38, 0.018) 0px,
+      rgba(90, 63, 38, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow: inset 0 0 60px rgba(102, 71, 41, 0.16);
+}
+
+/* Tactile Vintage Letterpress Cardstock */
+.vintage-cardstock {
+  background-color: #f6efe2;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 245, 0.85) 0%, transparent 58%),
+    radial-gradient(circle at 85% 88%, rgba(196, 166, 124, 0.18) 0%, transparent 55%);
+  box-shadow:
+    0 12px 30px rgba(48, 32, 18, 0.12),
+    inset 0 0 24px rgba(133, 98, 60, 0.12);
+}
+
+/* Vintage Postcard Ruled Lines */
+.vintage-lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(138, 108, 76, 0.16) 28px
+  );
+}
+
+/* Aged Damask Linen Curtain Texture */
 .curtain-panel-left {
   background:
     linear-gradient(
       90deg,
-      rgba(94, 72, 52, 0.22) 0%,
-      rgba(247, 243, 232, 0.05) 84%,
-      rgba(184, 147, 82, 0.28) 100%
+      rgba(58, 40, 26, 0.34) 0%,
+      rgba(239, 230, 213, 0.04) 84%,
+      rgba(158, 120, 64, 0.36) 100%
     ),
     repeating-linear-gradient(
       90deg,
-      #ece3d2 0px,
-      #f7f2e7 22px,
-      #e3d7c3 44px,
-      #f3ecde 66px,
-      #e8decb 88px
+      #dfd1ba 0px,
+      #eee4d2 20px,
+      #d4c3a7 40px,
+      #e8dcc7 60px,
+      #d9c9af 80px
     );
-  box-shadow: inset -12px 0 28px rgba(75, 57, 42, 0.28);
+  box-shadow: inset -14px 0 32px rgba(48, 32, 18, 0.36);
 }
 
 .curtain-panel-right {
   background:
     linear-gradient(
       270deg,
-      rgba(94, 72, 52, 0.22) 0%,
-      rgba(247, 243, 232, 0.05) 84%,
-      rgba(184, 147, 82, 0.28) 100%
+      rgba(58, 40, 26, 0.34) 0%,
+      rgba(239, 230, 213, 0.04) 84%,
+      rgba(158, 120, 64, 0.36) 100%
     ),
     repeating-linear-gradient(
       90deg,
-      #e8decb 0px,
-      #f3ecde 22px,
-      #e3d7c3 44px,
-      #f7f2e7 66px,
-      #ece3d2 88px
+      #d9c9af 0px,
+      #e8dcc7 20px,
+      #d4c3a7 40px,
+      #eee4d2 60px,
+      #dfd1ba 80px
     );
-  box-shadow: inset 12px 0 28px rgba(75, 57, 42, 0.28);
+  box-shadow: inset 14px 0 32px rgba(48, 32, 18, 0.36);
 }
 
 .gold-edge-left {
-  box-shadow: 2px 0 14px rgba(184, 147, 82, 0.45);
+  box-shadow: 2px 0 14px rgba(158, 120, 64, 0.52);
 }
 .gold-edge-right {
-  box-shadow: -2px 0 14px rgba(184, 147, 82, 0.45);
+  box-shadow: -2px 0 14px rgba(158, 120, 64, 0.52);
 }
 
-/* Vintage Paper Surface Helper */
-.vintage-paper-bg {
-  background-color: #f7f3e8;
+/* Vintage Sepia Film Patina for Photographs */
+.vintage-photo-tone {
+  filter: sepia(0.18) contrast(1.03) saturate(0.88);
+}
+
+/* Vintage Antique Cartography Tint for Google Maps */
+.vintage-map-tone {
+  filter: sepia(0.42) contrast(0.95) brightness(0.97) saturate(0.82);
+}
+
+/* Vintage Ticket Scalloped Corner Notches */
+.vintage-ticket {
+  position: relative;
+  background-color: #f6efe2;
   background-image:
-    radial-gradient(circle at 20% 10%, rgba(255, 252, 245, 0.85) 0%, transparent 55%),
-    radial-gradient(circle at 80% 90%, rgba(226, 212, 190, 0.35) 0%, transparent 60%);
+    radial-gradient(circle at 0 0, transparent 13px, #f6efe2 13.5px),
+    radial-gradient(circle at 100% 0, transparent 13px, #f6efe2 13.5px),
+    radial-gradient(circle at 0 100%, transparent 13px, #f6efe2 13.5px),
+    radial-gradient(circle at 100% 100%, transparent 13px, #f6efe2 13.5px);
+  background-size: 51% 51%;
+  background-position: top left, top right, bottom left, bottom right;
+  background-repeat: no-repeat;
 }
 
-/* Painterly Vintage Courtyard Backdrop for Tanda Kasih */
-.vintage-courtyard-bg {
-  background:
-    linear-gradient(180deg, rgba(247, 243, 232, 0.35) 0%, rgba(186, 171, 152, 0.28) 45%, rgba(133, 118, 102, 0.38) 100%),
-    radial-gradient(ellipse at 50% 18%, rgba(246, 238, 224, 0.92) 0%, rgba(215, 203, 185, 0.72) 55%, rgba(164, 151, 136, 0.65) 100%);
+/* Authentic Embossed Crimson Wax Seal Button / Badge */
+.wax-seal-surface {
+  background: radial-gradient(
+    circle at 34% 30%,
+    #a54a42 0%,
+    #7b312b 52%,
+    #58201b 100%
+  );
+  box-shadow:
+    0 8px 18px rgba(45, 22, 16, 0.35),
+    inset 0 2px 4px rgba(244, 198, 188, 0.38),
+    inset 0 -3px 6px rgba(40, 12, 10, 0.55);
 }
 
 /* Animations */
@@ -165,19 +226,19 @@
   animation: shake 0.45s ease-in-out;
 }
 
-/* Subtle Vintage Scrollbar */
+/* Antique Sepia Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #ede5d6;
+  background: #e5d8c1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #b9a48a;
+  background: #9e7840;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #765d45;
+  background: #5e3f24;
 }
 
 /* Scroll Reveal Entrance Animations (GPU-friendly reset) */
@@ -189,19 +250,19 @@
   will-change: opacity, transform;
 }
 .reveal-up {
-  transform: translateY(32px);
+  transform: translateY(28px);
 }
 .reveal-down {
-  transform: translateY(-32px);
+  transform: translateY(-28px);
 }
 .reveal-left {
-  transform: translateX(-32px);
+  transform: translateX(-28px);
 }
 .reveal-right {
-  transform: translateX(32px);
+  transform: translateX(28px);
 }
 .reveal-zoom {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 .reveal-active {
   opacity: 1 !important;

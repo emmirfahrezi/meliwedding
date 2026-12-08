@@ -6,7 +6,6 @@ import { supabase, isSupabaseConfigured } from "../utils/supabase";
 import { WEDDING_DATA } from "../utils/weddingData";
 
 // Import UI Components
-import ScrollReveal from "../components/ui/ScrollReveal";
 import BackgroundVideo from "../components/ui/BackgroundVideo";
 import Curtain from "../components/ui/Curtain";
 import Cover from "../components/ui/Cover";
@@ -278,7 +277,7 @@ function WeddingContent() {
   const isCurtainOpen = stage === "curtain-opening" || stage === "opened";
 
   return (
-    <div className="relative w-full min-h-dvh bg-[#231c16] flex justify-center select-none text-[#4b392a] font-montserrat">
+    <div className="relative w-full min-h-dvh bg-[#1c1510] flex justify-center select-none text-[#3a281a] font-montserrat">
       {/* Global Custom Toast Popup for Errors */}
       {(rsvpError || wishError) && (
         <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[100] bg-rose-950/95 border border-rose-400/35 text-rose-100 px-5 py-3 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 animate-fadeIn w-[90%] max-w-[400px]">
@@ -335,16 +334,7 @@ function WeddingContent() {
         <Gallery setSelectedImage={setSelectedImage} />
 
         {/* RSVP SECTION */}
-        <section className="px-6 py-16 border-t border-[#cbb89d]/45">
-          <ScrollReveal direction="up" className="text-center mb-8">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#8a7259]">
-              Confirmation
-            </p>
-            <h2 className="font-cinzel text-[24px] tracking-[0.18em] text-[#5d4735] mt-1">
-              RSVP
-            </h2>
-            <div className="w-14 h-[1px] bg-[#b89352]/65 mx-auto mt-3" />
-          </ScrollReveal>
+        <section className="px-5 py-16 border-t border-double border-[#bda37c]/70">
           <RsvpForm
             rsvpForm={rsvpForm}
             setRsvpForm={setRsvpForm}
@@ -396,7 +386,7 @@ function WeddingContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-[#231c16]" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-[#1c1510]" />}>
       <WeddingContent />
     </Suspense>
   );

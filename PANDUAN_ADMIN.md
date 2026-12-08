@@ -1,5 +1,5 @@
 # 📖 Buku Panduan Penggunaan Dashboard Admin
-### Website Undangan Digital Pernikahan Meli & Arya *(TODO: Sesuaikan Nama Mempelai)*
+### Website Undangan Digital Pernikahan Ayu & Kasep
 
 Selamat datang di Buku Panduan Penggunaan Dashboard Admin Undangan Digital! Buku panduan ini disusun untuk membantu calon mempelai dan pengelola undangan dalam mengelola data tamu, menyebarkan undangan personal via WhatsApp & Instagram, hingga merekap konfirmasi kehadiran tamu (RSVP) secara praktis dan otomatis.
 
@@ -19,7 +19,7 @@ Selamat datang di Buku Panduan Penggunaan Dashboard Admin Undangan Digital! Buku
 ## Bab 1: Cara Akses & Masuk Dashboard (Login PIN)
 
 Buka browser (Chrome, Safari, dsb.) di HP atau laptop, lalu buka tautan:
-> **`https://melisuamiwedding.vercel.app/admin`** *(TODO: Ganti dengan domain live)*
+> **`https://meliwedding.vercel.app/admin`** *(TODO: Ganti dengan domain live)*
 
 - Ketik **4 digit PIN** melalui keypad di layar atau keyboard: **`1371`** *(dapat diubah lewat variabel `NEXT_PUBLIC_ADMIN_PIN`)*.
 - Sistem otomatis memverifikasi begitu 4 digit terisi (tanpa perlu tekan Enter).
@@ -84,4 +84,4 @@ Buka browser (Chrome, Safari, dsb.) di HP atau laptop, lalu buka tautan:
 - **Apakah fitur Kirim IG aman?** 100% aman. Dashboard tidak pernah meminta login atau password Instagram Anda; hanya menyalin teks dan membuka link DM resmi Meta (`ig.me`).
 - **Apakah data hilang jika browser ditutup?** Tidak. Data tersimpan di cloud database Supabase dan bisa diakses bersamaan dari HP mempelai pria & wanita dengan PIN `1371`.
 
-Semoga seluruh rangkaian acara pernikahan Meli & Arya berjalan lancar, penuh berkah, dan bahagia selamanya! 💐💍✨
+Semoga seluruh rangkaian acara pernikahan Ayu & Kasep berjalan lancar, penuh berkah, dan bahagia selamanya! 💐💍✨

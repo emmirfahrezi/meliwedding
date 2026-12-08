@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ScrollReveal from "../ui/ScrollReveal";
-import { DoveDivider, DustyMauveCorner } from "../ui/VintageOrnaments";
+import { VintageFleuronDivider } from "../ui/VintageOrnaments";
 import { WEDDING_DATA } from "../../utils/weddingData";
 
 interface CountDateProps {
@@ -47,8 +47,6 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
     return () => clearInterval(timer);
   }, []);
 
-  const { akad, resepsi } = WEDDING_DATA.events;
-
   const countdownItems = [
     { label: "Hari", value: timeLeft.days },
     { label: "Jam", value: timeLeft.hours },
@@ -57,94 +55,76 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
   ];
 
   return (
-    <section className="px-5 py-16 border-t border-[#cbb89d]/45 relative">
-      <ScrollReveal direction="up" className="relative">
-        {/* Dusty Mauve Botanical Top Corners (Matching Page 5) */}
-        <DustyMauveCorner side="left" />
-        <DustyMauveCorner side="right" />
-
-        {/* Arch Schedule & Countdown Card */}
-        <div className="relative rounded-t-[195px] rounded-b-[185px] border-[1.5px] border-[#6a523b]/65 bg-[#fcf9f2]/88 px-6 pt-16 pb-14 text-center shadow-[0_14px_38px_rgba(75,57,42,0.08)]">
-          {/* Subtle inner hairline border */}
-          <div className="absolute inset-2 rounded-t-[188px] rounded-b-[178px] border border-[#c8ae7d]/35 pointer-events-none" />
-
-          {/* AKAD NIKAH */}
-          <div className="relative z-10">
-            <h2 className="font-cinzel text-[26px] tracking-[0.12em] text-[#5d4735]">
-              {akad.title}
-            </h2>
-            <p className="font-cormorant font-semibold text-[19px] text-[#4b392a] mt-3">
-              {akad.dayDate}
-            </p>
-            <p className="font-montserrat text-[13px] text-[#6b5744] mt-1">
-              {akad.time}
-            </p>
-            <p className="font-cormorant font-semibold text-[18px] text-[#5d4735] mt-2">
-              {akad.venue}
-            </p>
-          </div>
-
-          {/* Dove Divider */}
-          <DoveDivider className="my-7" />
-
-          {/* RESEPSI */}
-          <div className="relative z-10">
-            <h2 className="font-cinzel text-[26px] tracking-[0.12em] text-[#5d4735]">
-              {resepsi.title}
-            </h2>
-            <p className="font-cormorant font-semibold text-[19px] text-[#4b392a] mt-3">
-              {resepsi.dayDate}
-            </p>
-            <p className="font-montserrat text-[13px] text-[#6b5744] mt-1">
-              {resepsi.time}
-            </p>
-            <p className="font-cormorant font-semibold text-[18px] text-[#5d4735] mt-2">
-              {resepsi.venue}
-            </p>
-          </div>
-
-          {/* Dove Divider */}
-          <DoveDivider className="my-7" />
-
-          {/* 4 Warm Brown Countdown Boxes (Matching Page 5) */}
-          <div className="relative z-10 grid grid-cols-4 gap-2.5 max-w-[295px] mx-auto">
-            {countdownItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col items-center justify-center py-3 px-1.5 rounded-xl bg-[#765d45] text-[#fbf8f2] shadow-[0_6px_14px_rgba(75,57,42,0.22)] border border-[#c7ab76]/35"
-              >
-                <span className="font-cormorant font-semibold text-[26px] leading-none tracking-wider">
-                  {item.value}
-                </span>
-                <span className="font-montserrat text-[10px] tracking-wider text-[#efe3ce] mt-1">
-                  {item.label}
-                </span>
+    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
+      {/* 1930s Grand Vintage Almanac Ticket with Scalloped Notched Corners */}
+      <ScrollReveal direction="up">
+        <div className="vintage-ticket p-4 drop-shadow-[0_14px_24px_rgba(48,32,18,0.16)]">
+          {/* Inner Engraved Double Brass Border */}
+          <div className="border-2 border-[#9e7840]/75 p-1">
+            <div className="border border-dashed border-[#9e7840]/70 px-4 py-8 text-center">
+              {/* Top Ticket Serial Bar */}
+              <div className="flex items-center justify-between text-[8.5px] font-cinzel tracking-[0.22em] text-[#7c5d33] border-b border-[#c9b28d] pb-2.5 mb-5">
+                <span>ADMIT ONE</span>
+                <span>✦ {WEDDING_DATA.romanDate} ✦</span>
+                <span>NO. 016</span>
               </div>
-            ))}
-          </div>
 
-          {/* Add to Calendar Pill Button */}
-          <div className="relative z-10 mt-7">
-            <button
-              type="button"
-              onClick={handleAddToCalendar}
-              className="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-[#765d45] hover:bg-[#5e4834] text-[#fbf8f2] text-xs font-medium tracking-[0.1em] shadow-[0_6px_16px_rgba(75,57,42,0.22)] border border-[#d7be89]/40 transition-all active:scale-95 cursor-pointer"
-            >
-              <svg
-                className="w-3.5 h-3.5 text-[#f3e3c6]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+              <p className="font-cormorant italic text-base text-[#7b312b]">
+                Menuju Hari Bahagia
+              </p>
+              <h2 className="font-cinzel text-[24px] tracking-[0.18em] text-[#3a281a] mt-1">
+                SAVE THE DATE
+              </h2>
+              <p className="font-cormorant font-semibold text-lg text-[#553e2b] mt-1.5">
+                {WEDDING_DATA.events.akad.dayDate}
+              </p>
+
+              <VintageFleuronDivider className="my-5" />
+
+              {/* Antique Mechanical Split-Flap Counter Grid */}
+              <div className="grid grid-cols-4 gap-2 max-w-[300px] mx-auto">
+                {countdownItems.map((item) => (
+                  <div key={item.label} className="flex flex-col items-center">
+                    <div className="relative w-full py-3 rounded-sm bg-[#2b1e15] text-[#f7ecd7] border border-[#b8955c]/70 shadow-[0_6px_14px_rgba(32,19,10,0.28)] overflow-hidden">
+                      {/* Classic mechanical flip-clock center hinge line */}
+                      <div className="absolute inset-x-0 top-1/2 h-[1px] bg-black/55 z-10 pointer-events-none" />
+                      <div className="absolute inset-x-0 top-0 h-1/2 bg-white/[0.04] pointer-events-none" />
+                      <span className="relative z-20 font-cinzel font-semibold text-[22px] leading-none tracking-wider">
+                        {item.value}
+                      </span>
+                    </div>
+                    <span className="font-cinzel text-[8.5px] tracking-[0.2em] uppercase text-[#6d5239] mt-2">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Ticket Perforation Line */}
+              <div className="my-6 border-t border-dashed border-[#b5996e]" />
+
+              {/* Vintage Burgundy Wax-Toned Calendar Button */}
+              <button
+                type="button"
+                onClick={handleAddToCalendar}
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-sm wax-seal-surface text-[#fbf4e8] font-cinzel text-[10.5px] font-semibold tracking-[0.2em] uppercase border border-[#e3bfae]/35 transition-transform active:scale-95 cursor-pointer"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.7}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              <span>Add to Calendar</span>
-            </button>
+                <svg
+                  className="w-3.5 h-3.5 text-[#f4d7cb]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.7}
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                <span>Simpan ke Kalender</span>
+              </button>
+            </div>
           </div>
         </div>
       </ScrollReveal>

@@ -271,7 +271,7 @@ export default function AdminDashboard() {
 
   const getInviteLink = (guest: GuestRow) => {
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://melisuamiwedding.vercel.app";
+      typeof window !== "undefined" ? window.location.origin : "https://meliwedding.vercel.app";
     return `${origin}/?id=${encodeURIComponent(guest.slug || guest.id)}`;
   };
 
@@ -1538,7 +1538,7 @@ export default function AdminDashboard() {
               <div className="rounded-2xl bg-[#dcf8c6] border border-emerald-200 p-4 text-xs text-neutral-800 whitespace-pre-wrap leading-relaxed shadow-inner">
                 {tempTemplate
                   .replace(/\{nama\}/gi, "Bpk. Budi Santoso")
-                  .replace(/\{link\}/gi, "https://melisuamiwedding.vercel.app/?id=budi-santoso")}
+                  .replace(/\{link\}/gi, "https://meliwedding.vercel.app/?id=budi-santoso")}
               </div>
             )}
 

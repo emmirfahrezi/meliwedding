@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import ScrollReveal from "../ui/ScrollReveal";
+import {
+  PhotoAlbumCorners,
+  VintageFleuronDivider,
+  VintagePostmark,
+} from "../ui/VintageOrnaments";
 import { WEDDING_DATA } from "../../utils/weddingData";
 
 export default function LoveStory() {
@@ -56,79 +61,92 @@ export default function LoveStory() {
   }, []);
 
   return (
-    <section className="px-6 py-16 border-t border-[#cbb89d]/45 relative">
-      {/* Section Header */}
+    <section className="px-5 py-16 border-t border-double border-[#bda37c]/70 relative">
+      {/* Scrapbook Header */}
       <ScrollReveal direction="up" className="text-center mb-10">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-[#8a7259]">
-          Our Journey
+        <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#7b312b]">
+          Catatan Perjalanan
         </p>
-        <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#5d4735] mt-1">
-          OUR LOVE STORY
+        <h2 className="font-cinzel text-[24px] tracking-[0.16em] text-[#3a281a] mt-1">
+          KISAH CINTA KAMI
         </h2>
-        <div className="w-16 h-[1px] bg-[#b89352]/65 mx-auto mt-3" />
+        <VintageFleuronDivider className="mt-4" />
       </ScrollReveal>
 
-      {/* Scroll-Driven Glowing Antique Gold Timeline */}
+      {/* Scroll-Driven Fountain-Pen Brass & Sepia Timeline */}
       <div ref={containerRef} className="relative pl-7">
-        {/* Static Track */}
-        <div className="absolute left-[9px] top-2 bottom-2 w-[2px] bg-[#c9b392]/45 rounded-full" />
+        {/* Static Vintage Ink Track */}
+        <div className="absolute left-[9px] top-2 bottom-2 w-[2px] bg-[#bfa57d]/55" />
 
-        {/* Dynamic Glowing Gold Line */}
+        {/* Dynamic Glowing Antique Brass & Burgundy Progress Line */}
         <div
-          className="absolute left-[9px] top-2 w-[2px] bg-gradient-to-b from-[#b89352] via-[#cfa862] to-[#765d45] rounded-full shadow-[0_0_10px_rgba(184,147,82,0.7)]"
+          className="absolute left-[9px] top-2 w-[2px] bg-gradient-to-b from-[#9e7840] via-[#b88642] to-[#7b312b] shadow-[0_0_10px_rgba(158,120,64,0.75)]"
           style={{ height: `${Math.max(0, lineHeight - 8)}px` }}
         >
-          {/* Traveling Glowing Orb */}
           {lineHeight > 12 && (
-            <span className="absolute -bottom-1.5 -left-[4px] w-[10px] h-[10px] rounded-full bg-[#b89352] shadow-[0_0_10px_rgba(184,147,82,0.9)]">
-              <span className="absolute inset-0 rounded-full bg-[#d7be89] animate-ping opacity-75" />
+            <span className="absolute -bottom-1.5 -left-[4px] w-[10px] h-[10px] rounded-full bg-[#7b312b] border border-[#e7cfa0] shadow-[0_0_10px_rgba(123,49,43,0.8)]">
+              <span className="absolute inset-0 rounded-full bg-[#c9a76a] animate-ping opacity-75" />
             </span>
           )}
         </div>
 
-        {/* 4 Chapters */}
+        {/* 4 Vintage Scrapbook Chapters */}
         <div className="flex flex-col gap-10">
-          {WEDDING_DATA.loveStory.map((story, idx) => (
-            <ScrollReveal key={story.year + story.title} direction="up" delay={idx * 70}>
-              <div className="relative">
-                {/* Milestone Dot */}
-                <div
-                  ref={(el) => {
-                    dotRefs.current[idx] = el;
-                  }}
-                  className={`absolute -left-[26px] top-1.5 w-3.5 h-3.5 rounded-full border-2 transition-all duration-500 ${
-                    activeDots[idx]
-                      ? "bg-[#765d45] border-[#d7be89] shadow-[0_0_10px_rgba(184,147,82,0.75)] scale-110"
-                      : "bg-[#f7f3e8] border-[#c2aa89]"
-                  }`}
-                />
+          {WEDDING_DATA.loveStory.map((story, idx) => {
+            const tiltClass = idx % 2 === 0 ? "-rotate-[0.7deg]" : "rotate-[0.7deg]";
+            return (
+              <ScrollReveal key={story.year + story.title} direction="up" delay={idx * 70}>
+                <div className="relative">
+                  {/* Active Brass Milestone Pin */}
+                  <div
+                    ref={(el) => {
+                      dotRefs.current[idx] = el;
+                    }}
+                    className={`absolute -left-[26px] top-3 w-3.5 h-3.5 rounded-full border-2 transition-all duration-500 ${
+                      activeDots[idx]
+                        ? "bg-[#7b312b] border-[#d9bc86] shadow-[0_0_10px_rgba(158,120,64,0.85)] scale-110"
+                        : "bg-[#efe6d5] border-[#9e7840]"
+                    }`}
+                  />
 
-                {/* Vintage Editorial Story Card */}
-                <div className="rounded-2xl bg-[#fcf9f2]/92 border border-[#decfae]/80 p-4 shadow-[0_8px_24px_rgba(75,57,42,0.07)]">
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#efe6d6] border border-[#d6c2a1] text-[10px] font-semibold tracking-[0.2em] text-[#765d45]">
-                    {story.year}
-                  </span>
-                  <h3 className="font-cormorant font-semibold text-[26px] leading-snug text-[#5d4735] mt-2">
-                    {story.title}
-                  </h3>
-                  <p className="font-montserrat text-[12px] leading-relaxed text-[#6b5744] mt-1.5 mb-4">
-                    {story.description}
-                  </p>
+                  {/* Scrapbook Parchment Entry */}
+                  <div
+                    className={`relative vintage-cardstock border border-[#bfa57d] p-4 transition-transform duration-500 hover:rotate-0 ${tiltClass}`}
+                  >
+                    {/* Top-right Vintage Rubber Postmark Stamp */}
+                    <div className="absolute -top-3 -right-2 z-20">
+                      <VintagePostmark year={story.year} subtitle={story.chapter} />
+                    </div>
 
-                  {/* 4:3 Vintage Film Photograph */}
-                  <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#d6c2a1]/70 bg-[#e8dfd0]">
-                    <Image
-                      src={story.image}
-                      alt={`${story.year} — ${story.title}`}
-                      fill
-                      sizes="(max-width: 430px) 84vw, 340px"
-                      className="object-cover transition-transform duration-700 hover:scale-105"
-                    />
+                    <p className="font-cinzel text-[9.5px] tracking-[0.24em] uppercase text-[#7b312b]">
+                      {story.chapter} &bull; {story.year}
+                    </p>
+                    <h3 className="font-cormorant font-bold text-[25px] leading-snug text-[#3a281a] mt-1 pr-12">
+                      {story.title}
+                    </h3>
+                    <p className="font-cormorant italic text-[15px] leading-relaxed text-[#553e2b] mt-1.5 mb-4">
+                      {story.description}
+                    </p>
+
+                    {/* Vintage Mounted Photograph with Album Corners */}
+                    <div className="relative p-1.5 bg-[#f8f3e8] border border-[#c7ae85]">
+                      <PhotoAlbumCorners color="#543b27" />
+                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#ddd0b8]">
+                        <Image
+                          src={story.image}
+                          alt={`${story.year} — ${story.title}`}
+                          fill
+                          sizes="(max-width: 430px) 84vw, 340px"
+                          className="object-cover vintage-photo-tone transition-transform duration-700 hover:scale-105"
+                        />
+                        <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(46,29,15,0.28)] pointer-events-none" />
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>
