@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { WEDDING_DATA } from "../../utils/weddingData";
-import { VictorianCorners, WaxSealEmblem } from "./VintageOrnaments";
 
 interface CoverProps {
   stage: "cover" | "sliding-up" | "curtain-opening" | "opened";
@@ -25,8 +24,8 @@ export default function Cover({
         isCoverSlidUp ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
     >
-      <div className="relative w-full max-w-[430px] h-dvh overflow-hidden bg-[#231811] shadow-2xl">
-        {/* Background Sepia-Toned Vintage Photograph */}
+      <div className="relative w-full max-w-[430px] h-dvh overflow-hidden bg-[#1e140d] shadow-2xl">
+        {/* Full-Bleed Vintage Prewedding Photograph */}
         <Image
           src="/aset_gambar/cover.webp"
           alt={`Sampul Undangan ${WEDDING_DATA.coupleShort}`}
@@ -36,62 +35,65 @@ export default function Cover({
           className="object-cover object-center animate-ken-burns vintage-photo-tone"
         />
 
-        {/* Warm Heirloom Sepia Film Scrims */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#20140c]/75 via-[#2a1b10]/15 to-[#1c120b]/88 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(28,17,10,0.52)_100%)] pointer-events-none" />
+        {/* Airy Top & Bottom Film Vignettes — keeps the couple completely clear in center */}
+        <div className="absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-[#1a1009]/82 via-[#1a1009]/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#160d07]/92 via-[#1a1009]/58 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_44%,rgba(22,13,7,0.42)_100%)] pointer-events-none" />
 
-        {/* Engraved Double-Line Brass Editorial Border */}
-        <div className="absolute inset-3.5 border border-[#e3c896]/45 pointer-events-none">
-          <div className="absolute inset-1.5 border border-[#e3c896]/20" />
-          <VictorianCorners className="text-[#e3c896]/75" />
+        {/* Delicate Hairline Arch-Top Antique Brass Frame */}
+        <div className="absolute inset-4 rounded-t-[200px] border border-[#e6cc9a]/40 pointer-events-none">
+          <div className="absolute inset-1.5 rounded-t-[194px] border border-[#e6cc9a]/18" />
         </div>
 
-        {/* Foreground Editorial Layout */}
-        <div className="relative z-10 h-full flex flex-col justify-between items-center text-center px-6 pt-12 pb-8">
-          {/* Top 1930s Keepsake Masthead */}
-          <div className="w-full flex flex-col items-center text-[#fbf4e6]">
-            <div className="flex items-center gap-2.5 text-[9px] font-cinzel tracking-[0.28em] uppercase text-[#e6cfa2]/90">
-              <span>EST. {WEDDING_DATA.yearOnly}</span>
-              <span>✦</span>
-              <span>UNDANGAN PERNIKAHAN</span>
-            </div>
+        {/* Clean, Airy Luxury Vintage Editorial Layout */}
+        <div className="relative z-10 h-full flex flex-col justify-between items-center text-center px-8 pt-16 pb-12 text-[#fbf5e9]">
+          {/* Top Editorial Masthead */}
+          <div className="flex flex-col items-center">
+            <p className="font-cinzel text-[9.5px] uppercase tracking-[0.42em] text-[#ecd5a7]/95 drop-shadow-sm">
+              The Wedding Of
+            </p>
 
-            <h1 className="font-alex-brush text-[56px] leading-[1.1] text-[#fff8ec] drop-shadow-[0_4px_16px_rgba(24,14,7,0.65)] mt-2">
-              {WEDDING_DATA.coupleShort}
+            {/* Refined High-Fashion Vintage Display Title */}
+            <h1 className="mt-2.5 flex items-baseline justify-center gap-2.5 font-cormorant font-medium text-[44px] leading-none tracking-[0.12em] text-[#fffaf0] drop-shadow-[0_4px_16px_rgba(20,11,5,0.65)]">
+              <span>{WEDDING_DATA.bride.nickname.toUpperCase()}</span>
+              <span className="font-alex-brush text-[46px] text-[#e5c485] font-normal px-0.5">
+                &amp;
+              </span>
+              <span>{WEDDING_DATA.groom.nickname.toUpperCase()}</span>
             </h1>
 
-            <div className="mt-1.5 flex items-center gap-3 text-[10px] font-cinzel tracking-[0.32em] text-[#e7d0a5]">
-              <span className="w-7 h-[1px] bg-[#e7d0a5]/60" />
-              <span>{WEDDING_DATA.romanDate}</span>
-              <span className="w-7 h-[1px] bg-[#e7d0a5]/60" />
+            <div className="mt-3 flex items-center gap-3 text-[9.5px] font-cinzel tracking-[0.34em] text-[#e8d1a4]/90">
+              <span className="w-8 h-[1px] bg-[#e5c485]/60" />
+              <span>{WEDDING_DATA.shortDate}</span>
+              <span className="w-8 h-[1px] bg-[#e5c485]/60" />
             </div>
           </div>
 
-          {/* Bottom Pinned Aged Parchment Envelope Slip + Wax Seal CTA */}
-          <div className="relative w-full max-w-[320px] vintage-cardstock border border-[#b89763]/75 px-5 pt-7 pb-5 text-[#3a281a]">
-            {/* Top Centered Crimson Wax Seal Overlapping Slip Edge */}
-            <div className="absolute -top-7 left-1/2 -translate-x-1/2">
-              <WaxSealEmblem size="md" />
+          {/* Bottom Airy Guest Greeting & Sleek Vintage Button (No Bulky Box!) */}
+          <div className="flex flex-col items-center w-full max-w-[300px]">
+            {/* Minimalist Antique Diamond Ornament */}
+            <div className="flex items-center gap-3 mb-3.5 opacity-80">
+              <span className="w-10 h-[1px] bg-gradient-to-r from-transparent to-[#e5c485]/80" />
+              <span className="text-[9px] text-[#e5c485]">✦</span>
+              <span className="w-10 h-[1px] bg-gradient-to-l from-transparent to-[#e5c485]/80" />
             </div>
 
-            <p className="font-cinzel text-[9.5px] tracking-[0.24em] uppercase text-[#7c5d33] mt-2">
-              Kepada Yang Terhormat
+            <p className="font-cormorant italic text-[14px] tracking-wide text-[#f0dec0]/90">
+              Kepada Yth. Bapak/Ibu/Saudara/i
             </p>
-            <p className="font-cormorant italic text-[13px] text-[#6d5239]">
-              Bapak / Ibu / Saudara / i
-            </p>
-            <p className="font-cormorant font-bold text-[24px] leading-tight text-[#3a281a] mt-1 pb-3 border-b border-dashed border-[#bfa57d] break-words">
+            <p className="font-cormorant font-semibold text-[27px] leading-snug text-[#fffaf0] mt-1 mb-6 drop-shadow-[0_2px_12px_rgba(18,10,4,0.8)] break-words">
               {guestName}
             </p>
 
+            {/* Sleek Translucent Sepia-Gold Glass Button */}
             <button
               type="button"
               onClick={handleOpenInvitation}
-              className="group relative overflow-hidden mt-4 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-sm wax-seal-surface text-[#fbf4e8] border border-[#e3bfae]/35 transition-all duration-300 cursor-pointer active:scale-[0.98]"
+              className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-8 py-3 rounded-full bg-[#24170f]/60 hover:bg-[#7b312b]/90 text-[#fbf5e9] border border-[#e6cc9a]/75 shadow-[0_12px_30px_rgba(12,6,2,0.55)] backdrop-blur-sm transition-all duration-300 cursor-pointer active:scale-95"
             >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#f8ddd3]/25 to-transparent group-hover:animate-shimmer pointer-events-none" />
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#f7e4bc]/30 to-transparent group-hover:animate-shimmer pointer-events-none" />
               <svg
-                className="w-4 h-4 text-[#f5d5c8]"
+                className="w-3.5 h-3.5 text-[#ebd29f]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -103,10 +105,14 @@ export default function Cover({
                   d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                 />
               </svg>
-              <span className="font-cinzel text-[11px] font-semibold tracking-[0.22em] uppercase">
+              <span className="font-cinzel text-[10.5px] font-semibold tracking-[0.26em] uppercase">
                 Buka Undangan
               </span>
             </button>
+
+            <p className="mt-4 font-montserrat text-[9.5px] tracking-[0.14em] text-[#e8d5b3]/65">
+              Mohon maaf apabila ada kesalahan penulisan nama/gelar
+            </p>
           </div>
         </div>
       </div>

@@ -217,59 +217,53 @@ export default function BestWishes({
         )}
       </section>
 
-      {/* HEIRLOOM CLOSING FINALE OVER DREAMY COUPLE PHOTO & GARDEN FOUNTAIN */}
-      <section className="relative pt-16 pb-0 text-center border-t border-double border-[#bda37c]/75 overflow-hidden bg-[#231811]">
-        {/* Romantic Couple Portrait Backdrop Dissolving Into Warm Cream Fountain */}
+      {/* FULL-BLEED HEIRLOOM CLOSING FINALE OVER ROMANTIC COUPLE PORTRAIT */}
+      <section className="relative min-h-[540px] flex flex-col justify-center px-7 py-24 text-center border-t border-double border-[#bda37c]/75 overflow-hidden bg-[#1c130d]">
+        {/* Full-Bleed Vintage Couple Portrait Covering Entire Closing Section */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/aset_gambar/story-3.webp"
             alt={`Potret Penutup ${WEDDING_DATA.coupleShort}`}
             fill
             sizes="(max-width: 430px) 100vw, 430px"
-            className="object-cover object-top vintage-photo-tone"
+            className="object-cover object-center vintage-photo-tone"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1f140d]/72 via-[#24170f]/68 to-[#24170f]/82" />
-          <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#f4ece0] via-[#f4ece0]/95 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1009]/80 via-[#22150d]/58 to-[#160d07]/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(18,10,5,0.58)_100%)]" />
+        </div>
+
+        {/* Subtle Inner Antique Brass Double Frame */}
+        <div className="absolute inset-4 border border-[#e5c892]/35 pointer-events-none z-10">
+          <div className="absolute inset-1.5 border border-[#e5c892]/15" />
+          <VictorianCorners className="text-[#e5c892]/65" />
         </div>
 
         <ScrollReveal
           direction="up"
-          className="relative z-10 px-7 flex flex-col items-center text-[#fbf4e6]"
+          className="relative z-20 flex flex-col items-center text-[#fbf4e6]"
         >
-          <WaxSealEmblem size="lg" className="mb-5" />
+          <WaxSealEmblem size="lg" className="mb-6" />
 
-          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.3em] text-[#ecd5aa] mb-3">
+          <p className="font-cinzel text-[9.5px] uppercase tracking-[0.34em] text-[#ecd5aa] mb-3">
             Terima Kasih
           </p>
 
-          <p className="font-cormorant italic text-[17px] leading-[1.72] text-[#fff8ec] drop-shadow-[0_2px_8px_rgba(24,14,7,0.6)] max-w-[315px]">
+          <p className="font-cormorant italic text-[17.5px] leading-[1.75] text-[#fff8ec] drop-shadow-[0_2px_10px_rgba(16,9,4,0.7)] max-w-[310px]">
             {WEDDING_DATA.closing.message}
           </p>
 
-          <VintageFleuronDivider className="my-5 w-full" />
+          <VintageFleuronDivider className="my-6 w-full" />
 
-          <p className="font-cinzel text-[9.5px] tracking-[0.26em] uppercase text-[#edd7ae]">
+          <p className="font-cinzel text-[9.5px] tracking-[0.28em] uppercase text-[#edd7ae]">
             Kami Yang Berbahagia
           </p>
-          <h3 className="font-alex-brush text-[52px] leading-[1.1] text-[#fff8ec] drop-shadow-[0_4px_14px_rgba(24,14,7,0.7)] mt-1">
+          <h3 className="font-alex-brush text-[54px] leading-[1.1] text-[#fff8ec] drop-shadow-[0_4px_16px_rgba(16,9,4,0.8)] mt-1.5">
             {WEDDING_DATA.coupleShort}
           </h3>
-          <p className="font-cinzel text-[10px] tracking-[0.3em] text-[#f0dab1] mt-1">
+          <p className="font-cinzel text-[10px] tracking-[0.32em] text-[#f0dab1] mt-2">
             {WEDDING_DATA.romanDate}
           </p>
         </ScrollReveal>
-
-        {/* Seamless Vintage Watercolor Classical Garden Fountain */}
-        <div className="relative z-10 w-full aspect-[16/9] mt-8">
-          <Image
-            src="/aset_gambar/ornament-fountain.webp"
-            alt="Ilustrasi Air Mancur Taman Klasik"
-            fill
-            sizes="(max-width: 430px) 100vw, 430px"
-            className="object-cover object-bottom sepia-[0.14]"
-          />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#f4ece0] to-transparent pointer-events-none" />
-        </div>
       </section>
     </>
   );
